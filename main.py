@@ -98,7 +98,7 @@ growth_image = get_growth_image(growth_phase)
 st.sidebar.image(
     growth_image,
     caption=growth_phase,
-    use_container_width=True
+    width=200
 )
 
 # STAGE-BASED THRESHOLDS
@@ -132,15 +132,15 @@ def get_stage_thresholds(phase):
 thresholds = get_stage_thresholds(growth_phase)
 
 # SOIL CALIBRATION
-SOIL_WET = 60
-SOIL_DRY = 250
+SOIL_WET = 10
+SOIL_DRY = 290
 
 # HELPER FUNCTIONS
 def convert_ec(raw_ec):
     return (raw_ec / 1023) * 5.0
 
 def soil_percentage(raw):
-    percent = (raw - SOIL_WET) / (SOIL_DRY - SOIL_WET) * 100
+    percent = (float)( (raw - SOIL_WET) * 100) / (float) (SOIL_DRY - SOIL_WET) 
     percent = max(0, min(100, percent))
     return 100 - percent
 
@@ -214,11 +214,11 @@ def get_ai_insight(data, ec_ms, soil_pct):
 
     return response.choices[0].message.content
 
-#DASHBOARD DISPLAY
-# with mqtt_listener.data_lock:
-#     data = mqtt_listener.latest_data.copy()
+# DASHBOARD DISPLAY
+with mqtt_listener.data_lock:
+    data = mqtt_listener.latest_data.copy()
 
-data = {"temp": 20.5, "humidity": 65, "soil": 120, "ec": 512, "ldr": 45}
+# data = {"temp": 20.5, "humidity": 65, "soil": 120, "ec": 512, "ldr": 45}
 
 if data:
 
